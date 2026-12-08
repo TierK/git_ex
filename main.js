@@ -1,11 +1,15 @@
+import {getRandomInt} from './util.js'
+window.onBallClick = onBallClick;
+
 var elBall = document.querySelector('.ball');
 var width = elBall.getBoundingClientRect().width;
 var height = elBall.getBoundingClientRect().height;
+var increment = getRandomInt();
 
 function onBallClick(){
 
-    width += 50;
-    height += 50;
+    width += increment;
+    height += increment;
 
     if(width >=400 || height >= 400){
         width = 100;
