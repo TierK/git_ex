@@ -1,3 +1,7 @@
+*{
+    transition: 1s;
+}
+
 body{
     background-color: rgb(38, 40, 41);
 }
