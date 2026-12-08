@@ -7,9 +7,14 @@ h1{
 }
 
 .ball{
+    display: grid;
+    align-items: center;
+    justify-content: center;
     border-radius: 50%;
     width: 100px;
     height: 100px;
     background-color: rgb(152, 204, 239);
     margin: 0 auto;
+    font-size: 22px;
+    font-weight: bold;
 }
