@@ -1,3 +1,15 @@
+var elBall = document.querySelector('.ball');
+var width = elBall.getBoundingClientRect().width;
+var height = elBall.getBoundingClientRect().height;
+
 function onBallClick(){
-    console.log('The Ball is tached');
-}
+
+    width += 50;
+    height += 50;
+
+    elBall.style.width = width + 'px';
+    elBall.style.height = height + 'px';
+
+
+    elBall.innerHTML = `${width} x ${height} px`
+}   
