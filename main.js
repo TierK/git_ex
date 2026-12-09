@@ -1,4 +1,4 @@
-import {getRandomInt, getRandomColor} from './util.js'
+import {getRandomInt, getRandomColor, maxDiameter} from './util.js'
 window.onBallClick = onBallClick;
 
 function onBallClick(elBall){
@@ -11,7 +11,7 @@ function onBallClick(elBall){
     width += increment;
     height += increment;
 
-    if(width >=400 || height >= 400){
+    if(width >= maxDiameter()){
         width = 100;
         height = 100;
     }
