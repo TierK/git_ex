@@ -1,4 +1,4 @@
-import {getRandomInt} from './util.js'
+import {getRandomInt, getRandomColor} from './util.js'
 window.onBallClick = onBallClick;
 
 function onBallClick(elBall){
@@ -20,5 +20,6 @@ function onBallClick(elBall){
     elBall.style.height = height + 'px';
 
 
-    elBall.innerHTML = `${width} x ${height}px`
+    elBall.innerHTML = `${width} x ${height}px`;
+    elBall.style.backgroundColor = getRandomColor();
 }
