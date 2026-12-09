@@ -3,12 +3,14 @@
 }
 
 body{
+    box-sizing: border-box;
     background-color: rgb(38, 40, 41);
 }
 
 h1{
     color: rgb(237, 247, 255);
 }
+
 
 .ball{
     display: grid;
@@ -17,8 +19,25 @@ h1{
     border-radius: 50%;
     width: 100px;
     height: 100px;
-    background-color: rgb(152, 204, 239);
+    background-color: rgb(57, 151, 252);
     margin: 0 auto;
     font-size: 22px;
     font-weight: bold;
+}
+
+.ball2{
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    background-color: rgb(255, 255, 76);
+    margin: 0 auto;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.ball, .ball2{
+    margin-top: 10px;
 }

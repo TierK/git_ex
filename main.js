@@ -1,12 +1,12 @@
 import {getRandomInt} from './util.js'
 window.onBallClick = onBallClick;
 
-var elBall = document.querySelector('.ball');
-var width = elBall.getBoundingClientRect().width;
-var height = elBall.getBoundingClientRect().height;
-var increment = getRandomInt();
+function onBallClick(elBall){
 
-function onBallClick(){
+    var width = parseInt(elBall.getBoundingClientRect().width);
+    var height = parseInt(elBall.getBoundingClientRect().height);
+    
+    var increment = parseInt(getRandomInt());
 
     width += increment;
     height += increment;
