@@ -189,23 +189,34 @@ function applyGameState(state) {
     elBall2.innerText = state.ball2.text;
 }
 
-function saveState() {
+function updateUndoRedoBtns() {
+    const elBtnUndo = document.querySelector('.btn-undo');
+    const elBtnRedo = document.querySelector('.btn-redo');
 
+    // Disable Undo at the initial state, disable Redo at the latest state
+    elBtnUndo.disabled = currIdx <= 0;
+    elBtnRedo.disabled = currIdx >= gameHistory.length - 1;
+}
+
+function saveState() {
     if (currIdx < gameHistory.length - 1) {
         gameHistory = gameHistory.slice(0, currIdx + 1);
     }
     gameHistory.push(getGameState());
     currIdx++;
+    updateUndoRedoBtns();
 }
 
 function onUndo() {
     if (currIdx <= 0) return;
     currIdx--;
     applyGameState(gameHistory[currIdx]);
+    updateUndoRedoBtns();
 }
 
 function onRedo() {
     if (currIdx >= gameHistory.length - 1) return;
     currIdx++;
     applyGameState(gameHistory[currIdx]);
+    updateUndoRedoBtns();
 }

@@ -67,3 +67,8 @@ h1{
     border-radius: 6px;
     cursor: pointer;
 }
+
+.controls button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
