@@ -6,6 +6,12 @@ window.onChangeBackground = onChangeBackground;
 window.onReset = onReset;
 window.onStartAutoPlay = onStartAutoPlay;
 window.onStopAutoPlay = onStopAutoPlay;
+window.onUndo = onUndo;
+window.onRedo = onRedo;
+
+let gameHistory = [];
+let currIdx = -1;
+saveState();
 
 function onBallClick(elBall){
 
@@ -28,6 +34,8 @@ function onBallClick(elBall){
 
     elBall.innerHTML = `${width} x ${height}px`;
     elBall.style.backgroundColor = getRandomColor();
+
+    saveState();
 }
 
 
@@ -55,6 +63,8 @@ function swapFirstSec() {
     elBall2.style.width = ball1Width;
     elBall2.style.height = ball1Height;
     elBall2.innerText = ball1Text;
+
+    saveState();
 }
 
 function onReduceBalls() {
@@ -72,6 +82,8 @@ function onReduceBalls() {
         // Format inner text for better visual appearance
         newSize == 100 ? elBall.innerText = '100px' : elBall.innerText = `${newSize} x ${newSize}px`;
     });
+
+    saveState();
 }
 
 function onChangeBackground() {
@@ -84,6 +96,8 @@ function onChangeBackground() {
         document.body.style.backgroundColor = getRandomColor();
         appliedColor = document.body.style.backgroundColor;
     } while (ballColors.includes(appliedColor));
+
+    saveState();
 }
 
 function onReset() {
@@ -98,6 +112,7 @@ function onReset() {
         elBall.removeAttribute('style');
         elBall.innerText = '100';
     });
+    saveState();
 }
 
 let hoverTimeout = null;
@@ -133,4 +148,64 @@ function onStopAutoPlay() {
     clearInterval(autoInterval);
     hoverTimeout = null;
     autoInterval = null;
+}
+
+
+function getGameState() {
+    const elBall1 = document.querySelector('.ball1');
+    const elBall2 = document.querySelector('.ball2');
+
+    return {
+        bodyBg: document.body.style.backgroundColor,
+        ball1: {
+            width: elBall1.style.width,
+            height: elBall1.style.height,
+            bgColor: elBall1.style.backgroundColor,
+            text: elBall1.innerText
+        },
+        ball2: {
+            width: elBall2.style.width,
+            height: elBall2.style.height,
+            bgColor: elBall2.style.backgroundColor,
+            text: elBall2.innerText
+        }
+    };
+}
+
+function applyGameState(state) {
+    const elBall1 = document.querySelector('.ball1');
+    const elBall2 = document.querySelector('.ball2');
+
+    document.body.style.backgroundColor = state.bodyBg;
+
+    elBall1.style.width = state.ball1.width;
+    elBall1.style.height = state.ball1.height;
+    elBall1.style.backgroundColor = state.ball1.bgColor;
+    elBall1.innerText = state.ball1.text;
+
+    elBall2.style.width = state.ball2.width;
+    elBall2.style.height = state.ball2.height;
+    elBall2.style.backgroundColor = state.ball2.bgColor;
+    elBall2.innerText = state.ball2.text;
+}
+
+function saveState() {
+
+    if (currIdx < gameHistory.length - 1) {
+        gameHistory = gameHistory.slice(0, currIdx + 1);
+    }
+    gameHistory.push(getGameState());
+    currIdx++;
+}
+
+function onUndo() {
+    if (currIdx <= 0) return;
+    currIdx--;
+    applyGameState(gameHistory[currIdx]);
+}
+
+function onRedo() {
+    if (currIdx >= gameHistory.length - 1) return;
+    currIdx++;
+    applyGameState(gameHistory[currIdx]);
 }

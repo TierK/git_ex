@@ -8,6 +8,13 @@
 </head>
 <body>
     <h1>The Ball Game</h1>
+
+    <div class="controls">
+        <button class="btn-undo" onclick="onUndo()">Undo</button>
+        <button class="btn-redo" onclick="onRedo()">Redo</button>
+    </div>
+
+
     <div class="ball ball1" onclick="onBallClick(this)">100</div>
     <div class="ball ball2" onclick="onBallClick(this)">100</div>
     <div class="ball ball3" onclick="swapFirstSec()">Swap</div>
