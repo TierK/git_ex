@@ -3,6 +3,7 @@ window.onBallClick = onBallClick;
 window.swapFirstSec = swapFirstSec;
 window.onReduceBalls = onReduceBalls;
 window.onChangeBackground = onChangeBackground;
+window.onReset = onReset;
 
 function onBallClick(elBall){
 
@@ -72,8 +73,6 @@ function onReduceBalls() {
     });
 }
 
-window.onChangeBackground = onChangeBackground;
-
 function onChangeBackground() {
     const balls = Array.from(document.querySelectorAll('.ball'));
     // Get actual rendered colors of all balls (always in rgb format)
@@ -84,4 +83,18 @@ function onChangeBackground() {
         document.body.style.backgroundColor = getRandomColor();
         appliedColor = document.body.style.backgroundColor;
     } while (ballColors.includes(appliedColor));
+}
+
+function onReset() {
+    document.body.removeAttribute('style');
+
+    const balls = [
+        document.querySelector('.ball1'),
+        document.querySelector('.ball2')
+    ];
+
+    balls.forEach(elBall => {
+        elBall.removeAttribute('style');
+        elBall.innerText = '100';
+    });
 }
