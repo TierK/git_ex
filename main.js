@@ -63,9 +63,10 @@ function onReduceBalls() {
         const decrement = getRandomInt(20, 60);
         const currentSize = parseInt(elBall.style.width) || parseInt(getComputedStyle(elBall).width);
         const newSize = Math.max(100, currentSize - decrement);
-
+        console.log(newSize);
         elBall.style.width = newSize + 'px';
         elBall.style.height = newSize + 'px';
-        elBall.innerText = `${newSize} x ${newSize}px`;
+        // Format inner text for better visual appearance
+        newSize == 100 ? elBall.innerText = '100px' : elBall.innerText = `${newSize} x ${newSize}px`;
     });
 }
