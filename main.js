@@ -1,6 +1,7 @@
 import {getRandomInt, getRandomColor, maxDiameter} from './util.js'
 window.onBallClick = onBallClick;
 window.swapFirstSec = swapFirstSec;
+window.onReduceBalls = onReduceBalls;
 
 function onBallClick(elBall){
 
@@ -50,4 +51,21 @@ function swapFirstSec() {
     elBall2.style.width = ball1Width;
     elBall2.style.height = ball1Height;
     elBall2.innerText = ball1Text;
+}
+
+function onReduceBalls() {
+    const balls = [
+        document.querySelector('.ball1'),
+        document.querySelector('.ball2')
+    ];
+
+    balls.forEach(elBall => {
+        const decrement = getRandomInt(20, 60);
+        const currentSize = parseInt(elBall.style.width) || parseInt(getComputedStyle(elBall).width);
+        const newSize = Math.max(100, currentSize - decrement);
+
+        elBall.style.width = newSize + 'px';
+        elBall.style.height = newSize + 'px';
+        elBall.innerText = `${newSize} x ${newSize}px`;
+    });
 }

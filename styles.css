@@ -25,6 +25,10 @@ h1{
     background-color: rgb(255, 255, 76);
 }
 
+.ball4 {
+    background-color: rgb(255, 156, 107);
+}
+
 .ball{
     display: grid;
     align-items: center;
