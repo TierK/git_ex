@@ -21,14 +21,6 @@ h1{
     background-color: rgb(252, 57, 216);
 }
 
-.ball3{
-    background-color: rgb(255, 255, 76);
-}
-
-.ball4 {
-    background-color: rgb(255, 156, 107);
-}
-
 .ball{
     display: grid;
     align-items: center;
@@ -40,4 +32,18 @@ h1{
     font-size: 22px;
     font-weight: bold;
     margin-top: 10px;
+    cursor: pointer;
+}
+
+.ball3{
+    background-color: rgb(255, 255, 76);
+}
+
+.ball4 {
+    background-color: rgb(255, 156, 107);
+}
+
+.ball5 {
+    background-color: rgb(60, 58, 57);
+    font-size: 1rem;
 }

@@ -2,6 +2,7 @@ import {getRandomInt, getRandomColor, maxDiameter} from './util.js'
 window.onBallClick = onBallClick;
 window.swapFirstSec = swapFirstSec;
 window.onReduceBalls = onReduceBalls;
+window.onChangeBackground = onChangeBackground;
 
 function onBallClick(elBall){
 
@@ -69,4 +70,18 @@ function onReduceBalls() {
         // Format inner text for better visual appearance
         newSize == 100 ? elBall.innerText = '100px' : elBall.innerText = `${newSize} x ${newSize}px`;
     });
+}
+
+window.onChangeBackground = onChangeBackground;
+
+function onChangeBackground() {
+    const balls = Array.from(document.querySelectorAll('.ball'));
+    // Get actual rendered colors of all balls (always in rgb format)
+    const ballColors = balls.map(ball => getComputedStyle(ball).backgroundColor);
+
+    let appliedColor;
+    do {
+        document.body.style.backgroundColor = getRandomColor();
+        appliedColor = document.body.style.backgroundColor;
+    } while (ballColors.includes(appliedColor));
 }
