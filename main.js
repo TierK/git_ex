@@ -4,6 +4,8 @@ window.swapFirstSec = swapFirstSec;
 window.onReduceBalls = onReduceBalls;
 window.onChangeBackground = onChangeBackground;
 window.onReset = onReset;
+window.onStartAutoPlay = onStartAutoPlay;
+window.onStopAutoPlay = onStopAutoPlay;
 
 function onBallClick(elBall){
 
@@ -65,7 +67,6 @@ function onReduceBalls() {
         const decrement = getRandomInt(20, 60);
         const currentSize = parseInt(elBall.style.width) || parseInt(getComputedStyle(elBall).width);
         const newSize = Math.max(100, currentSize - decrement);
-        console.log(newSize);
         elBall.style.width = newSize + 'px';
         elBall.style.height = newSize + 'px';
         // Format inner text for better visual appearance
@@ -97,4 +98,39 @@ function onReset() {
         elBall.removeAttribute('style');
         elBall.innerText = '100';
     });
+}
+
+let hoverTimeout = null;
+let autoInterval = null;
+
+function onStartAutoPlay() {
+    onStopAutoPlay();
+
+    // Wait 2 seconds of continuous hover before starting the interval
+    hoverTimeout = setTimeout(() => {
+        let cycleCount = 0;
+        const elBall1 = document.querySelector('.ball1');
+        const elBall2 = document.querySelector('.ball2');
+
+        autoInterval = setInterval(() => {
+            // Trigger click handlers of the first four balls
+            onBallClick(elBall1);
+            onBallClick(elBall2);
+            swapFirstSec();
+            onReduceBalls();
+
+            cycleCount++;
+            // Stop automatically after 10 cycles
+            if (cycleCount >= 10) {
+                onStopAutoPlay();
+            }
+        }, 2000);
+    }, 2000);
+}
+
+function onStopAutoPlay() {
+    clearTimeout(hoverTimeout);
+    clearInterval(autoInterval);
+    hoverTimeout = null;
+    autoInterval = null;
 }
