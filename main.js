@@ -11,6 +11,7 @@ window.onRedo = onRedo;
 
 let gameHistory = [];
 let currIdx = -1;
+let moveCount = 0;
 saveState();
 
 function onBallClick(elBall){
@@ -36,6 +37,8 @@ function onBallClick(elBall){
     elBall.style.backgroundColor = getRandomColor();
 
     saveState();
+    moveCount ++;
+    updateMovesTitle();
 }
 
 
@@ -65,6 +68,8 @@ function swapFirstSec() {
     elBall2.innerText = ball1Text;
 
     saveState();
+    moveCount ++;
+    updateMovesTitle();
 }
 
 function onReduceBalls() {
@@ -84,6 +89,8 @@ function onReduceBalls() {
     });
 
     saveState();
+    moveCount ++;
+    updateMovesTitle();
 }
 
 function onChangeBackground() {
@@ -98,6 +105,8 @@ function onChangeBackground() {
     } while (ballColors.includes(appliedColor));
 
     saveState();
+    moveCount ++;
+    updateMovesTitle();
 }
 
 function onReset() {
@@ -112,7 +121,10 @@ function onReset() {
         elBall.removeAttribute('style');
         elBall.innerText = '100';
     });
+    currIdx = -1;
     saveState();
+    moveCount = 0;
+    updateMovesTitle();
 }
 
 let hoverTimeout = null;
@@ -212,6 +224,8 @@ function onUndo() {
     currIdx--;
     applyGameState(gameHistory[currIdx]);
     updateUndoRedoBtns();
+    moveCount--;
+    updateMovesTitle();
 }
 
 function onRedo() {
@@ -219,4 +233,12 @@ function onRedo() {
     currIdx++;
     applyGameState(gameHistory[currIdx]);
     updateUndoRedoBtns();
+    moveCount++;
+    updateMovesTitle();
+}
+
+
+function updateMovesTitle() {
+    const titleText = `The Ball Game (Moves: ${moveCount})`;
+    document.title = titleText;
 }

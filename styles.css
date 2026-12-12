@@ -69,6 +69,6 @@ h1{
 }
 
 .controls button:disabled {
-    opacity: 0.4;
+    opacity: 0;
     cursor: not-allowed;
 }
