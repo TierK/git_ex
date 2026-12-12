@@ -8,6 +8,8 @@ window.onStartAutoPlay = onStartAutoPlay;
 window.onStopAutoPlay = onStopAutoPlay;
 window.onUndo = onUndo;
 window.onRedo = onRedo;
+let timerInterval = null;
+let secondsElapsed = 0;
 
 let gameHistory = [];
 let currIdx = -1;
@@ -122,7 +124,7 @@ function onReset() {
         elBall.innerText = '100';
     });
     currIdx = -1;
-    saveState();
+    saveState(true);
     moveCount = 0;
     updateMovesTitle();
 }
@@ -210,13 +212,24 @@ function updateUndoRedoBtns() {
     elBtnRedo.disabled = currIdx >= gameHistory.length - 1;
 }
 
-function saveState() {
+function saveState(isReset = false) {
     if (currIdx < gameHistory.length - 1) {
         gameHistory = gameHistory.slice(0, currIdx + 1);
     }
     gameHistory.push(getGameState());
     currIdx++;
     updateUndoRedoBtns();
+
+    if (currIdx > 0) {
+        if (isReset) {
+            moveCount = 0;
+            resetTimer();
+        } else {
+            moveCount++;
+            startTimer();
+        }
+        updateMovesTitle();
+    }
 }
 
 function onUndo() {
@@ -241,4 +254,29 @@ function onRedo() {
 function updateMovesTitle() {
     const titleText = `The Ball Game (Moves: ${moveCount})`;
     document.title = titleText;
+}
+
+
+function startTimer() {
+    // Prevent multiple intervals from running simultaneously
+    if (timerInterval) return;
+
+    timerInterval = setInterval(() => {
+        secondsElapsed++;
+        renderTimer();
+    }, 1000);
+}
+
+function resetTimer() {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    secondsElapsed = 0;
+    renderTimer();
+}
+
+function renderTimer() {
+    // Format elapsed time as MM:SS
+    const mins = String(Math.floor(secondsElapsed / 60)).padStart(2, '0');
+    const secs = String(secondsElapsed % 60).padStart(2, '0');
+    document.querySelector('.timer').innerText = `${mins}:${secs}`;
 }
